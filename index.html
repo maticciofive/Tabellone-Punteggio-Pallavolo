@@ -1384,18 +1384,21 @@
                 track.appendChild(item);
             });
 
-            const originalWidth = track.scrollWidth;
+            // Wait for DOM to be ready before calculating dimensions
+            requestAnimationFrame(() => {
+                const originalWidth = track.scrollWidth;
 
-            // Start animation if scrolling is enabled
-            if (state.sponsorScroll) {
-                startTickerAnimation(originalWidth);
-            } else {
-                // Center sponsors when not scrolling
-                const wrapper = track.parentElement;
-                const wrapperWidth = wrapper.offsetWidth;
-                const startPos = (wrapperWidth - originalWidth) / 2;
-                track.style.transform = `translateX(${startPos}px)`;
-            }
+                // Start animation if scrolling is enabled
+                if (state.sponsorScroll) {
+                    startTickerAnimation(originalWidth);
+                } else {
+                    // Center sponsors when not scrolling
+                    const wrapper = track.parentElement;
+                    const wrapperWidth = wrapper.offsetWidth;
+                    const startPos = (wrapperWidth - originalWidth) / 2;
+                    track.style.transform = `translateX(${startPos}px)`;
+                }
+            });
         }
 
         function startTickerAnimation(originalWidth) {
