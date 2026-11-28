@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>🏐 Tabellone Pallavolo</title>
     <style>
         * {
@@ -12,46 +12,32 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html {
+        html, body {
             height: 100%;
+            width: 100%;
+            overflow: hidden;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #0f172a;
             color: #ffffff;
-            height: 100%;
-            height: 100vh;
-            overflow: hidden;
             touch-action: none;
-            position: fixed;
-            width: 100%;
-        }
-
-        @supports (height: 100dvh) {
-            body {
-                height: 100dvh;
-            }
+            -webkit-text-size-adjust: 100%;
         }
 
         /* SETUP SCREEN */
         #setup-screen {
             padding: 20px;
             max-width: 500px;
-            margin: auto;
-            height: 100%;
-            height: 100vh;
+            margin: 0 auto;
+            min-height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: center;
             gap: 15px;
             overflow-y: auto;
-        }
-
-        @supports (height: 100dvh) {
-            #setup-screen {
-                height: 100dvh;
-            }
+            -webkit-overflow-scrolling: touch;
         }
 
         .form-group {
@@ -136,20 +122,10 @@
         /* GAME SCREEN */
         #game-screen {
             display: none;
-            height: 100%;
-            height: 100vh;
             width: 100%;
+            height: 100%;
             flex-direction: column;
             overflow: hidden;
-            position: fixed;
-            top: 0;
-            left: 0;
-        }
-
-        @supports (height: 100dvh) {
-            #game-screen {
-                height: 100dvh;
-            }
         }
 
         .top-bar {
@@ -249,7 +225,6 @@
             overflow: hidden;
             position: relative;
             min-height: 0;
-            min-width: 0;
         }
 
         @media (orientation: portrait) {
@@ -270,7 +245,6 @@
             user-select: none;
             transition: filter 0.15s;
             min-height: 0;
-            min-width: 0;
             overflow: hidden;
         }
 
@@ -285,6 +259,7 @@
             gap: 8px;
             width: 100%;
             padding: 8px;
+            flex-shrink: 0;
         }
 
         @media (min-width: 768px) {
@@ -303,6 +278,7 @@
             border: 4px solid rgba(255,255,255,0.3);
             box-shadow: 0 12px 30px rgba(0,0,0,0.4);
             margin: 15px 0;
+            flex-shrink: 0;
         }
 
         @media (orientation: landscape) {
@@ -341,6 +317,7 @@
             font-size: clamp(60px, 18vw, 150px);
             border: 4px solid rgba(255,255,255,0.2);
             margin: 15px 0;
+            flex-shrink: 0;
         }
 
         @media (orientation: landscape) {
@@ -407,6 +384,7 @@
             background: rgba(0,0,0,0.3);
             border-radius: 24px;
             padding: 6px 12px;
+            flex-shrink: 0;
         }
 
         @media (min-width: 768px) {
@@ -450,6 +428,7 @@
             font-weight: 900;
             line-height: 1;
             text-shadow: 0 6px 12px rgba(0,0,0,0.5);
+            flex-shrink: 0;
         }
 
         @media (orientation: landscape) {
@@ -477,6 +456,7 @@
             background: rgba(250, 204, 21, 0.3);
             border: 2px solid #facc15;
             animation: pulse 2s infinite;
+            flex-shrink: 0;
         }
 
         .first-to-badge span {
@@ -599,20 +579,14 @@
 
         .victory-screen {
             display: none;
-            height: 100%;
-            height: 100vh;
             width: 100%;
+            height: 100%;
             background: #0f172a;
             justify-content: center;
             align-items: center;
             padding: 16px;
             overflow-y: auto;
-        }
-
-        @supports (height: 100dvh) {
-            .victory-screen {
-                height: 100dvh;
-            }
+            -webkit-overflow-scrolling: touch;
         }
 
         .victory-content {
@@ -793,7 +767,6 @@
             filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
         }
 
-        /* Portrait mode - main sponsor adjustments */
         @media (orientation: portrait) {
             .main-sponsor-overlay {
                 width: 80%;
@@ -819,19 +792,13 @@
             right: -400px;
             width: 400px;
             height: 100%;
-            height: 100vh;
             background: #1e293b;
             border-left: 2px solid #475569;
             z-index: 200;
             transition: right 0.3s ease;
             overflow-y: auto;
             padding: 20px;
-        }
-
-        @supports (height: 100dvh) {
-            .edit-panel {
-                height: 100dvh;
-            }
+            -webkit-overflow-scrolling: touch;
         }
 
         .edit-panel.open {
@@ -995,7 +962,7 @@
         </div>
 
         <div class="form-group">
-            <label>📢 Sponsor Ticker (opzionale - seleziona più immagini)</label>
+            <label>📢 Sponsor Ticker (opzionale)</label>
             <input type="file" id="sponsor-images" accept="image/*" multiple onchange="previewSponsors()">
             <p style="font-size:12px; color:#64748b; margin-top:4px;">Le immagini appariranno in una striscia in basso</p>
             <div id="sponsor-preview-container" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;"></div>
@@ -1004,7 +971,7 @@
         <div class="form-group">
             <label style="display:flex; align-items:center; gap:10px;">
                 <input type="checkbox" id="sponsor-scroll" checked>
-                Ticker scorrevole (se deselezionato, mostra fisso)
+                Ticker scorrevole
             </label>
         </div>
 
@@ -1029,16 +996,16 @@
         </div>
 
         <div class="form-group">
-            <label>⭐ Main Sponsor (opzionale - appare al centro con dissolvenza)</label>
+            <label>⭐ Main Sponsor (opzionale)</label>
             <input type="file" id="main-sponsor-images" accept="image/*" multiple onchange="previewMainSponsors()">
-            <p style="font-size:12px; color:#64748b; margin-top:4px;">Appariranno al centro del punteggio a rotazione</p>
+            <p style="font-size:12px; color:#64748b; margin-top:4px;">Appariranno al centro con dissolvenza</p>
             <div id="main-sponsor-preview-container" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;"></div>
         </div>
 
         <div class="form-group">
             <label>Intervallo Main Sponsor (secondi)</label>
             <input type="number" id="main-sponsor-interval" value="10" min="3" max="60">
-            <p style="font-size:11px; color:#64748b; margin-top:2px;">Ogni quanti secondi cambiare sponsor</p>
+            <p style="font-size:11px; color:#64748b; margin-top:2px;">Ogni quanti secondi cambiare</p>
         </div>
 
         <button class="primary-btn" onclick="startGame()">🏐 Inizia Partita</button>
@@ -1106,13 +1073,11 @@
                 <div class="hint">Tap = +1 | Pressione lunga = -1</div>
             </div>
 
-            <!-- MAIN SPONSOR OVERLAY -->
             <div class="main-sponsor-overlay" id="main-sponsor-overlay">
                 <img id="main-sponsor-img" src="" alt="Main Sponsor">
             </div>
         </div>
 
-        <!-- SPONSOR TICKER -->
         <div class="sponsor-ticker" id="sponsor-ticker">
             <div class="sponsor-ticker-label">SPONSOR</div>
             <div class="sponsor-ticker-wrapper">
@@ -1120,7 +1085,6 @@
             </div>
         </div>
 
-        <!-- EDIT PANEL -->
         <div class="edit-panel" id="edit-panel">
             <div class="edit-panel-header">
                 <div class="edit-panel-title">⚙️ Modifica Dati</div>
@@ -1161,7 +1125,6 @@
                 <div class="form-group" style="margin-bottom:12px;">
                     <label>Nuove immagini sponsor</label>
                     <input type="file" id="edit-sponsor-images" accept="image/*" multiple onchange="updateSponsors()">
-                    <p style="font-size:11px; color:#94a3b8; margin-top:4px;">Sostituiranno gli sponsor attuali</p>
                 </div>
                 <div class="form-group" style="margin-bottom:12px;">
                     <label>Velocità (secondi)</label>
@@ -1245,31 +1208,28 @@
     </div>
 
     <script>
-        // Fix viewport height for all browsers (Chrome, Safari, Firefox)
-        function setViewportHeight() {
-            const vh = window.innerHeight * 0.01;
-            document.documentElement.style.setProperty('--vh', vh + 'px');
+        // Fix viewport height for all browsers
+        function setAppHeight() {
+            let vh = window.innerHeight;
+            document.documentElement.style.setProperty('--app-height', vh + 'px');
             
-            // Apply to critical elements
-            const body = document.body;
-            const gameScreen = document.getElementById('game-screen');
+            // Apply to screens
             const setupScreen = document.getElementById('setup-screen');
+            const gameScreen = document.getElementById('game-screen');
+            const victoryScreen = document.getElementById('victory-screen');
             
-            body.style.height = window.innerHeight + 'px';
-            
-            if (gameScreen && gameScreen.style.display === 'flex') {
-                gameScreen.style.height = window.innerHeight + 'px';
-            }
+            if (setupScreen) setupScreen.style.minHeight = vh + 'px';
+            if (gameScreen && gameScreen.style.display === 'flex') gameScreen.style.height = vh + 'px';
+            if (victoryScreen && victoryScreen.style.display === 'flex') victoryScreen.style.height = vh + 'px';
         }
         
         // Set on load and resize
-        setViewportHeight();
-        window.addEventListener('resize', setViewportHeight);
+        setAppHeight();
+        window.addEventListener('resize', setAppHeight);
         window.addEventListener('orientationchange', function() {
-            setTimeout(setViewportHeight, 100);
+            setTimeout(setAppHeight, 200);
         });
 
-        // Game State
         const state = {
             config: {},
             scores: [0, 0],
@@ -1296,12 +1256,10 @@
             tickerPosition: 0
         };
 
-        // Setup toggle for cap
         document.getElementById('require-diff').addEventListener('change', function() {
             document.getElementById('cap-wrapper').style.display = this.checked ? 'block' : 'none';
         });
 
-        // Logo preview and storage
         function previewLogo(teamNum) {
             const input = document.getElementById(`team${teamNum}-logo`);
             const preview = document.getElementById(`logo-preview-${teamNum}`);
@@ -1323,7 +1281,6 @@
             }
         }
 
-        // Sponsor preview and storage
         function previewSponsors() {
             const input = document.getElementById('sponsor-images');
             const previewContainer = document.getElementById('sponsor-preview-container');
@@ -1347,7 +1304,6 @@
             });
         }
 
-        // Main sponsor preview and storage
         function previewMainSponsors() {
             const input = document.getElementById('main-sponsor-images');
             const previewContainer = document.getElementById('main-sponsor-preview-container');
@@ -1408,8 +1364,7 @@
             document.getElementById('setup-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'flex';
             
-            // Fix height for Chrome
-            setViewportHeight();
+            setAppHeight();
 
             updateUI();
             setupLongPress();
@@ -1435,26 +1390,21 @@
             const ticker = document.getElementById('sponsor-ticker');
             const track = document.getElementById('sponsor-ticker-track');
             
-            // Stop existing animation
             if (state.tickerAnimationId) {
                 cancelAnimationFrame(state.tickerAnimationId);
                 state.tickerAnimationId = null;
             }
             
-            // Apply height
             ticker.style.height = state.tickerHeight + 'px';
             
-            // If no sponsors, hide ticker
             if (!state.sponsorImages || state.sponsorImages.length === 0) {
                 ticker.classList.remove('active');
                 return;
             }
 
-            // Show ticker
             ticker.classList.add('active');
             track.innerHTML = '';
 
-            // Create sponsor items (no duplication needed - they exit completely before re-entering)
             state.sponsorImages.forEach(src => {
                 const item = document.createElement('div');
                 item.className = 'sponsor-item';
@@ -1462,15 +1412,12 @@
                 track.appendChild(item);
             });
 
-            // Wait for DOM to be ready before calculating dimensions
             requestAnimationFrame(() => {
                 const originalWidth = track.scrollWidth;
 
-                // Start animation if scrolling is enabled
                 if (state.sponsorScroll) {
                     startTickerAnimation(originalWidth);
                 } else {
-                    // Center sponsors when not scrolling
                     const wrapper = track.parentElement;
                     const wrapperWidth = wrapper.offsetWidth;
                     const startPos = (wrapperWidth - originalWidth) / 2;
@@ -1484,17 +1431,12 @@
             const wrapper = track.parentElement;
             const wrapperWidth = wrapper.offsetWidth;
             
-            // Calculate pixels per second based on configured speed
-            // Total distance = originalWidth + wrapperWidth (to fully exit and re-enter)
             const totalDistance = originalWidth + wrapperWidth;
             const pixelsPerSecond = totalDistance / state.tickerSpeed;
             
-            // Set initial position based on direction
             if (state.tickerDirection === 'rtl') {
-                // Right to left: start from right side (sponsors enter from right)
                 state.tickerPosition = wrapperWidth;
             } else {
-                // Left to right: start from left side (sponsors enter from left)
                 state.tickerPosition = -originalWidth;
             }
             
@@ -1506,18 +1448,14 @@
                 lastTimestamp = currentTimestamp;
 
                 if (state.tickerDirection === 'rtl') {
-                    // Move left (decrease position)
                     state.tickerPosition -= pixelsPerSecond * deltaTime;
 
-                    // When all sponsors have exited left, reset to right
                     if (state.tickerPosition <= -originalWidth) {
                         state.tickerPosition = wrapperWidth;
                     }
                 } else {
-                    // Move right (increase position)
                     state.tickerPosition += pixelsPerSecond * deltaTime;
 
-                    // When all sponsors have exited right, reset to left
                     if (state.tickerPosition >= wrapperWidth) {
                         state.tickerPosition = -originalWidth;
                     }
@@ -1532,7 +1470,6 @@
         }
 
         function startMainSponsorRotation() {
-            // Stop previous timer
             if (state.mainSponsorTimer) {
                 clearInterval(state.mainSponsorTimer);
             }
@@ -1540,7 +1477,6 @@
             const overlay = document.getElementById('main-sponsor-overlay');
             const img = document.getElementById('main-sponsor-img');
 
-            // If no main sponsors, hide overlay
             if (!state.mainSponsorImages || state.mainSponsorImages.length === 0) {
                 overlay.classList.remove('visible');
                 return;
@@ -1548,24 +1484,19 @@
 
             state.currentMainSponsorIndex = 0;
 
-            // Function to show current sponsor
             const showCurrentSponsor = () => {
                 img.src = state.mainSponsorImages[state.currentMainSponsorIndex];
                 overlay.classList.add('visible');
 
-                // After 3 seconds, hide with fade
                 setTimeout(() => {
                     overlay.classList.remove('visible');
                 }, 3000);
 
-                // Move to next sponsor
                 state.currentMainSponsorIndex = (state.currentMainSponsorIndex + 1) % state.mainSponsorImages.length;
             };
 
-            // Show first sponsor immediately
             showCurrentSponsor();
 
-            // Then repeat at configured interval
             state.mainSponsorTimer = setInterval(() => {
                 showCurrentSponsor();
             }, state.mainSponsorInterval * 1000);
@@ -1845,14 +1776,14 @@
 
             document.getElementById('game-screen').style.display = 'none';
             document.getElementById('victory-screen').style.display = 'flex';
-            setViewportHeight();
+            setAppHeight();
         }
 
         function backToSetup() {
             if (confirm('Sei sicuro di voler abbandonare la partita in corso?')) {
                 document.getElementById('game-screen').style.display = 'none';
                 document.getElementById('setup-screen').style.display = 'flex';
-                setViewportHeight();
+                setAppHeight();
                 
                 state.team1Logo = null;
                 state.team2Logo = null;
@@ -1880,7 +1811,7 @@
         function newMatch() {
             document.getElementById('victory-screen').style.display = 'none';
             document.getElementById('setup-screen').style.display = 'flex';
-            setViewportHeight();
+            setAppHeight();
             
             state.team1Logo = null;
             state.team2Logo = null;
@@ -1904,11 +1835,9 @@
             document.getElementById('main-sponsor-preview-container').innerHTML = '';
         }
 
-        // EDIT PANEL FUNCTIONS
         function openEditPanel() {
             const panel = document.getElementById('edit-panel');
             
-            // Populate fields with current values
             document.getElementById('edit-team1-name').value = state.config.team1Name;
             document.getElementById('edit-team1-color').value = state.config.team1Color;
             document.getElementById('edit-team2-name').value = state.config.team2Name;
@@ -1927,13 +1856,11 @@
         }
 
         function applyTeamChanges() {
-            // Update configuration
             state.config.team1Name = document.getElementById('edit-team1-name').value || 'Squadra 1';
             state.config.team1Color = document.getElementById('edit-team1-color').value;
             state.config.team2Name = document.getElementById('edit-team2-name').value || 'Squadra 2';
             state.config.team2Color = document.getElementById('edit-team2-color').value;
 
-            // Update UI
             document.getElementById('zone-team1').style.backgroundColor = state.config.team1Color;
             document.getElementById('zone-team2').style.backgroundColor = state.config.team2Color;
             document.getElementById('display-name-1').textContent = state.config.team1Name;
@@ -1973,7 +1900,6 @@
                 reader.onload = function(e) {
                     state.sponsorImages.push(e.target.result);
                     
-                    // When all files are loaded, update ticker
                     if (state.sponsorImages.length === files.length) {
                         loadSponsors();
                     }
@@ -2011,7 +1937,6 @@
         function applyMainSponsorChanges() {
             state.mainSponsorInterval = parseInt(document.getElementById('edit-main-sponsor-interval').value) || 10;
             
-            // If new images were loaded, restart rotation
             if (state.mainSponsorImages.length > 0) {
                 startMainSponsorRotation();
                 alert('✅ Modifiche main sponsor applicate!');
@@ -2067,7 +1992,7 @@
         document.addEventListener('contextmenu', e => e.preventDefault());
 
         window.addEventListener('resize', () => {
-            setViewportHeight();
+            setAppHeight();
             
             if (document.getElementById('game-screen').style.display === 'flex') {
                 const court = document.getElementById('court');
@@ -2077,7 +2002,6 @@
                     court.style.flexDirection = window.innerWidth > window.innerHeight ? 'row' : 'column';
                 }
                 
-                // Restart ticker animation to recalculate dimensions
                 if (state.sponsorScroll && state.sponsorImages.length > 0) {
                     loadSponsors();
                 }
