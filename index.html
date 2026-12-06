@@ -13,31 +13,35 @@
         }
 
         html, body {
-            height: 100%;
             width: 100%;
-            overflow: hidden;
+            min-height: 100%;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #0f172a;
             color: #ffffff;
-            touch-action: none;
             -webkit-text-size-adjust: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+            touch-action: none;
         }
 
         /* SETUP SCREEN */
         #setup-screen {
             padding: 20px;
+            padding-bottom: 40px;
             max-width: 500px;
             margin: 0 auto;
-            min-height: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             gap: 15px;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
         }
 
         .form-group {
@@ -123,9 +127,13 @@
         #game-screen {
             display: none;
             width: 100%;
-            height: 100%;
+            height: 100vh;
             flex-direction: column;
             overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
         }
 
         .top-bar {
@@ -580,13 +588,17 @@
         .victory-screen {
             display: none;
             width: 100%;
-            height: 100%;
+            height: 100vh;
             background: #0f172a;
             justify-content: center;
             align-items: center;
             padding: 16px;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
         }
 
         .victory-content {
@@ -1213,21 +1225,38 @@
             let vh = window.innerHeight;
             document.documentElement.style.setProperty('--app-height', vh + 'px');
             
-            // Apply to screens
-            const setupScreen = document.getElementById('setup-screen');
             const gameScreen = document.getElementById('game-screen');
             const victoryScreen = document.getElementById('victory-screen');
             
-            if (setupScreen) setupScreen.style.minHeight = vh + 'px';
-            if (gameScreen && gameScreen.style.display === 'flex') gameScreen.style.height = vh + 'px';
-            if (victoryScreen && victoryScreen.style.display === 'flex') victoryScreen.style.height = vh + 'px';
+            if (gameScreen && gameScreen.style.display === 'flex') {
+                gameScreen.style.height = vh + 'px';
+            }
+            if (victoryScreen && victoryScreen.style.display === 'flex') {
+                victoryScreen.style.height = vh + 'px';
+            }
+        }
+        
+        // Lock/unlock body scroll
+        function lockBodyScroll() {
+            document.body.style.overflow = 'hidden';
+            document.body.style.position = 'fixed';
+            document.body.style.width = '100%';
+            document.body.style.height = '100vh';
+        }
+        
+        function unlockBodyScroll() {
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.width = '';
+            document.body.style.height = '';
+            window.scrollTo(0, 0);
         }
         
         // Set on load and resize
         setAppHeight();
         window.addEventListener('resize', setAppHeight);
         window.addEventListener('orientationchange', function() {
-            setTimeout(setAppHeight, 200);
+            setTimeout(setAppHeight, 100);
         });
 
         const state = {
@@ -1364,6 +1393,7 @@
             document.getElementById('setup-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'flex';
             
+            lockBodyScroll();
             setAppHeight();
 
             updateUI();
@@ -1776,6 +1806,7 @@
 
             document.getElementById('game-screen').style.display = 'none';
             document.getElementById('victory-screen').style.display = 'flex';
+            lockBodyScroll();
             setAppHeight();
         }
 
@@ -1783,6 +1814,7 @@
             if (confirm('Sei sicuro di voler abbandonare la partita in corso?')) {
                 document.getElementById('game-screen').style.display = 'none';
                 document.getElementById('setup-screen').style.display = 'flex';
+                unlockBodyScroll();
                 setAppHeight();
                 
                 state.team1Logo = null;
@@ -1811,6 +1843,7 @@
         function newMatch() {
             document.getElementById('victory-screen').style.display = 'none';
             document.getElementById('setup-screen').style.display = 'flex';
+            unlockBodyScroll();
             setAppHeight();
             
             state.team1Logo = null;
