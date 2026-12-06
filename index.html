@@ -13,33 +13,35 @@
         }
 
         html, body {
-            height: 100%;
             width: 100%;
+            min-height: 100%;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #0f172a;
             color: #ffffff;
-            touch-action: none;
             -webkit-text-size-adjust: 100%;
             overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+            touch-action: none;
         }
 
         /* SETUP SCREEN */
         #setup-screen {
             padding: 20px;
+            padding-bottom: 40px;
             max-width: 500px;
             margin: 0 auto;
-            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             gap: 15px;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-top: 40px;
-            padding-bottom: 40px;
         }
 
         .form-group {
